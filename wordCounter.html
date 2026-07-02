@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            gap: 2rem;
+            background-color: rgb(58, 55, 55);
+        }
+        input{
+            width: 20rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <input type="text" placeholder="input any thing you want">
+    <h1>Total Character:  <span id="total">0</span></h1>
+    <h1>Vowel Characters: <span id="vowel">0</span></h1>
+    <h1>Consonant Characters: <span id="cons">0</span></h1>
+
+
+    <script>
+        let total = document.querySelector('#total')
+        let vowel = document.querySelector('#vowel')
+        let cons = document.querySelector('#cons')
+
+        let input = document.querySelector('input')
+
+        input.addEventListener('input', function (e) {
+            let word = input.value.trim().toLowerCase();
+            let value = word.length;
+
+            total.innerText = value;
+
+            let vowelCount = 0;
+            let consCount = 0;
+
+
+            for(let char of word){
+                if('aeiou'.includes(char)){
+                    vowelCount++
+                }else if(char >= 'a' && char <= 'z'){
+                    consCount++
+                }
+            }
+            vowel.innerText = vowelCount;
+            cons.innerText = consCount;
+        })
+    </script>
+</body>
+</html>
